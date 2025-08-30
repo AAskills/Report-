@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kofar Marke International Market</title>
+    <style>
+        /* General Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .main-header {
+            background-image: url('bango.jpg');
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 15px;
+            position: relative;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .hamburger-menu {
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: 0.4s;
+        }
+        
+        .logo {
+            color: #8B0000;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 6px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icons img {
+            height: 30px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .search-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .search-section input {
+            width: 80%;
+            max-width: 500px;
+            padding: 10px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .secondary-nav {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .secondary-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .secondary-nav a:hover {
+            background-color: #555;
+        }
+        
+        /* === AN SAKA STYLE NA LOGO A NAN === */
+        .company-logo-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .company-logo-container img {
+            max-width: 250px;
+            height: auto;
+            border-radius: 10px;
+        }
+        /* === KARSHEN STYLE NA LOGO === */
+
+        /* === SABON STYLE DON HOTON DEELAR.JPG === */
+        .dealer-container {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .dealer-container img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #8B0000;
+        }
+        
+        .dealer-container p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* === KARSHEN STYLE === */
+
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        .sidenav a {
+            padding: 12px 8px 12px 32px;
+            text-decoration: none;
+            font-size: 24px;
+            color: #818181;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidenav a:hover {
+            color: #f1f1f1;
+        }
+
+        .sidenav .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        .sidenav.active {
+            width: 250px;
+        }
+
+        .page-section {
+            padding: 20px;
+            margin: 10px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 90%;
+        }
+
+        .page-section.hidden {
+            display: none;
+        }
+
+        .info-section {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .call-to-order-house {
+            text-align: center;
+            margin: 10px auto;
+            max-width: 250px;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around; 
+            gap: 10px;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 32%;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            display: flex; 
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        /* === SABON STYLE NA GALLERY === */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .image-container {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .image-container p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            font-style: italic;
+        }
+        /* === KARSHEN STYLE NA GALLERY === */
+
+
+        .product-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .product-card a img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            max-height: 180px;
+            object-fit: cover;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            margin: 10px 0 5px;
+            color: black;
+            background-color: white;
+            padding: 3px 6px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .product-info p {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .product-info .more-info {
+            color: #8B0000;
+            font-weight: bold;
+        }
+        
+        .product-info .more-info a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .price {
+            color: black;
+            background-color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 5px 0 0 0;
+            padding: 3px 6px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .buy-button {
+            display: block;
+            background-color: #8B0000;
+            text-decoration: none;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 14px;
+            animation: pulse-wave 1.5s infinite;
+        }
+        
+        @keyframes pulse-wave {
+            0% {
+                box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 8px rgba(139, 0, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(139, 0, 0, 0);
+            }
+        }
+
+        .social-footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #222;
+            color: white;
+        }
+
+        .social-footer img {
+            height: 30px;
+            margin: 0 10px;
+        }
+        
+        .developer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        
+        .developer-info img {
+            height: 25px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .page-section .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8B0000;
+            font-size: 24px;
+        }
+
+        .page-section p {
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #8B0000;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            text-align: left;
+        }
+
+        .skill-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 3px solid #8B0000;
+            border-radius: 6px;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .contact-item h3 {
+            color: #8B0000;
+            margin-bottom: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-links img {
+            height: 35px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .nav-icons img {
+                height: 25px;
+                margin-left: 8px;
+            }
+
+            .search-section input {
+                width: 90%;
+                font-size: 12px;
+            }
+
+            .product-grid {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .product-card {
+                width: 48%;
+                max-width: 48%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 14px;
+            }
+
+            .nav-icons img {
+                height: 22px;
+                margin-left: 5px;
+            }
+
+            .hamburger-menu .bar {
+                width: 20px;
+                height: 2px;
+                margin: 4px 0;
+            }
+
+            .product-card a img {
+                max-height: 160px;
+                object-fit: cover;
+            }
+
+            .product-info h3 {
+                font-size: 14px;
+            }
+
+            .product-info p {
+                font-size: 10px;
+            }
+
+            .price {
+                font-size: 12px;
+            }
+
+            .buy-button {
+                font-size: 12px;
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header class="main-header" style="background-image: url('bango.jpg');">
+            <div class="top-nav">
+                <div class="hamburger-menu" onclick="toggleNav()">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <a href="#" class="logo" onclick="showPage('home-page')">Kofar Marke Int'l Market</a>
+                <div class="nav-icons">
+                    <img src="login.jpg" alt="Login Icon" onclick="showPopup('login')">
+                    <img src="cart.jpg" alt="Cart Icon" onclick="showPopup('cart')">
+                </div>
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Search products, brands and categories">
+            </div>
+        </header>
+
+        <nav class="secondary-nav">
+            <a href="#" onclick="showPage('home-page')">Home</a>
+            <a href="#" onclick="showPage('images-page')">Images</a>
+            <a href="#" onclick="showPage('about-page')">About Us</a>
+            <a href="#" onclick="showPage('contact-page')">Contact Us</a>
+        </nav>
+
+        <div id="mySidenav" class="sidenav">
+            <a href="javascript:void(0)" class="closebtn" onclick="toggleNav()">&times;</a>
+            <a href="#" onclick="showPage('home-page'); toggleNav()">Home</a>
+            <a href="#" onclick="showPage('images-page'); toggleNav()">Images</a>
+            <a href="#" onclick="showPage('about-page'); toggleNav()">About Us</a>
+            <a href="#" onclick="showPage('contact-page'); toggleNav()">Contact Us</a>
+        </div>
+        
+        <main id="home-page" class="products-section page-section">
+            
+            <div class="company-logo-container">
+                <img src="buslogo.jpg" alt="Kofar Marke Company Logo">
+            </div>
+            <section class="info-section">
+                <p>Welcome to our international market! We offer high-quality products at the best prices. Our collection includes a wide range of goods to meet all your needs.</p>
+                
+                <div class="dealer-container">
+                    <img src="deelar.jpg" alt="Dealer of Electronics">
+                    <p>This is the dealer for electric, solar, and light products. We offer high-quality goods.</p>
+                </div>
+
+                <div class="call-to-order-house">
+                    <p>For Direct Order: +2349066851341</p>
+                    <p>call direct for electric products. 07068335892</p>
+                </div>
+            </section>
+            
+            <h2 class="section-title">products market</h2>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <a href="product.html?name=phone">
+                        <img src="phone1.jpg" alt="Infinix Phone">
+                    </a>
+                    <div class="product-info">
+                        <h3>Infinix Phone</h3>
+                        <p class="more-info"><a href="product.html?name=phone">Click to see more products</a></p>
+                        <p class="price">₦99,000 / $66</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20an%20Infinix%20Phone." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=laptop">
+                        <img src="laptop1.jpg" alt="Laptop Pro">
+                    </a>
+                    <div class="product-info">
+                        <h3>Laptop Pro</h3>
+                        <p class="more-info"><a href="product.html?name=laptop">Click to see more products</a></p>
+                        <p class="price">₦120,000 / $80</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Laptop%20Pro." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                 <div class="product-card">
+                    <a href="product.html?name=kitchen">
+                        <img src="kitchen1.jpg" alt="Kitchen Appliances">
+                    </a>
+                    <div class="product-info">
+                        <h3>Kitchen Appliances</h3>
+                        <p class="more-info"><a href="product.html?name=kitchen">Click to see more products</a></p>
+                        <p class="price">₦80,000 / $53</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20Kitchen%20Appliances." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=jallabiya">
+                        <img src="jallabiya1.jpg" alt="Jallabiya">
+                    </a>
+                    <div class="product-info">
+                        <h3>Jallabiya</h3>
+                        <p class="more-info"><a href="product.html?name=jallabiya">Click to see more products</a></p>
+                        <p class="price">₦25,000 / $17</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Jallabiyad." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=attire">
+                        <img src="attire1.jpg" alt="Attire">
+                    </a>
+                    <div class="product-info">
+                        <h3>Attire</h3>
+                        <p class="more-info"><a href="product.html?name=attire">Click to see more products</a></p>
+                        <p class="price">₦35,000 / $23</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20an%20Attire." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=car">
+                        <img src="car1.jpg" alt="Car">
+                    </a>
+                    <div class="product-info">
+                        <h3>Car</h3>
+                        <p class="more-info"><a href="product.html?name=car">Click to see more products</a></p>
+                        <p class="price">₦3,500,000 / $2,333</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Car." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=sdrees">
+                        <img src="sdrees1.jpg" alt="Sdrees">
+                    </a>
+                    <div class="product-info">
+                        <h3>Sdrees</h3>
+                        <p class="more-info"><a href="product.html?name=sdrees">Click to see more products</a></p>
+                        <p class="price">₦45,000 / $30</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20an%20Sdrees." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=shipping">
+                        <img src="shipping1.jpg" alt="Shipping">
+                    </a>
+                    <div class="product-info">
+                        <h3>Shipping</h3>
+                        <p class="more-info"><a href="product.html?name=shipping">Click to see more products</a></p>
+                        <p class="price">₦150,000 / $100</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20Shipping." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=boy">
+                        <img src="boy1.jpg" alt="Boy's Apparel">
+                    </a>
+                    <div class="product-info">
+                        <h3>Boy's Apparel</h3>
+                        <p class="more-info"><a href="product.html?name=boy">Click to see more products</a></p>
+                        <p class="price">₦12,000 / $8</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20Boy's%20Apparel." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=girl">
+                        <img src="girl1.jpg" alt="Girl's Apparel">
+                    </a>
+                    <div class="product-info">
+                        <h3>Girl's Apparel</h3>
+                        <p class="more-info"><a href="product.html?name=girl">Click to see more products</a></p>
+                        <p class="price">₦12,000 / $8</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20Girl's%20Apparel." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=drink">
+                        <img src="drink1.jpg" alt="Drinks">
+                    </a>
+                    <div class="product-info">
+                        <h3>Drinks</h3>
+                        <p class="more-info"><a href="product.html?name=drink">Click to see more products</a></p>
+                        <p class="price">₦500 / $0.33</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20Drinks." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=abaya">
+                        <img src="abaya1.jpg" alt="Abaya">
+                    </a>
+                    <div class="product-info">
+                        <h3>Abaya</h3>
+                        <p class="more-info"><a href="product.html?name=abaya">Click to see more products</a></p>
+                        <p class="price">₦40,000 / $27</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20an%20Abaya." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=shadda">
+                        <img src="shadda1.jpg" alt="Shadda">
+                    </a>
+                    <div class="product-info">
+                        <h3>Shadda</h3>
+                        <p class="more-info"><a href="product.html?name=shadda">Click to see more products</a></p>
+                        <p class="price">₦18,000 / $12</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Shadda." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=leshi">
+                        <img src="leshi1.jpg" alt="Leshi">
+                    </a>
+                    <div class="product-info">
+                        <h3>Leshi</h3>
+                        <p class="more-info"><a href="product.html?name=leshi">Click to see more products</a></p>
+                        <p class="price">₦22,000 / $15</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Leshi." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=ball">
+                        <img src="ball1.jpg" alt="Ball">
+                    </a>
+                    <div class="product-info">
+                        <h3>Ball</h3>
+                        <p class="more-info"><a href="product.html?name=ball">Click to see more products</a></p>
+                        <p class="price">₦5,000 / $3</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Ball." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=jersey">
+                        <img src="jersey1.jpg" alt="Jersey">
+                    </a>
+                    <div class="product-info">
+                        <h3>Jersey</h3>
+                        <p class="more-info"><a href="product.html?name=jersey">Click to see more products</a></p>
+                        <p class="price">₦10,000 / $7</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Jersey." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=shoes">
+                        <img src="shoes1.jpg" alt="Shoes">
+                    </a>
+                    <div class="product-info">
+                        <h3>Shoes</h3>
+                        <p class="more-info"><a href="product.html?name=shoes">Click to see more products</a></p>
+                        <p class="price">₦20,000 / $13</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20Shoes." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=top">
+                        <img src="top1.jpg" alt="Top">
+                    </a>
+                    <div class="product-info">
+                        <h3>Top</h3>
+                        <p class="more-info"><a href="product.html?name=top">Click to see more products</a></p>
+                        <p class="price">₦8,000 / $5</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Top." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=nikab">
+                        <img src="nikab1.jpg" alt="Nikab">
+                    </a>
+                    <div class="product-info">
+                        <h3>Nikab</h3>
+                        <p class="more-info"><a href="product.html?name=nikab">Click to see more products</a></p>
+                        <p class="price">₦7,000 / $5</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Nikab." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=fulani">
+                        <img src="fulani1.jpg" alt="Fulani">
+                    </a>
+                    <div class="product-info">
+                        <h3>Fulani</h3>
+                        <p class="more-info"><a href="product.html?name=fulani">Click to see more products</a></p>
+                        <p class="price">₦25,000 / $17</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Fulani." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=tela">
+                        <img src="tela1.jpg" alt="Tela">
+                    </a>
+                    <div class="product-info">
+                        <h3>Tela</h3>
+                        <p class="more-info"><a href="product.html?name=tela">Click to see more products</a></p>
+                        <p class="price">₦18,000 / $12</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Tela." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                <div class="product-card">
+                    <a href="product.html?name=cosmetic">
+                        <img src="cosmetic1.jpg" alt="Cosmetic">
+                    </a>
+                    <div class="product-info">
+                        <h3>Cosmetic</h3>
+                        <p class="more-info"><a href="product.html?name=cosmetic">Click to see more products</a></p>
+                        <p class="price">₦5,000 / $3</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20Cosmetic." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                </div>
+                </div>
+
+            <h2 class="section-title" style="margin-top: 15px;">New Products</h2>
+            <div id="pises-grid" class="product-grid"></div>
+        </main>
+
+        <section id="images-page" class="images-section page-section hidden">
+            <h2 class="section-title">Hotunan Kayayyakinmu</h2>
+            <div id="image-gallery" class="images-grid">
+                </div>
+        </section>
+
+        <section id="about-page" class="about-section page-section hidden">
+            <h2 class="section-title">About Ayuba Digital Skills</h2>
+            <div class="about-content">
+                <img src="ayuba.jpg" alt="Ayuba Abdullahi" class="profile-image">
+                <p class="intro-text">
+                    Welcome! I am <strong>Ayuba Abdullahi Sokoto</strong>, the founder of Ayuba Digital Skills. I am a professional in modern technology and web development, dedicated to helping businesses grow online.
+                </p>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Website Development:</h3>
+                        <p>We create high-quality, modern websites for schools, companies, and government agencies.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>QR Code Creation:</h3>
+                        <p>We design professional and functional QR codes for various applications.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Google My Business:</h3>
+                        <p>We help business owners establish a strong online presence on Google Maps.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Digital Marketing:</h3>
+                        <p>We manage effective marketing campaigns on Facebook and Instagram to help you reach your business goals.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>AI Image & Video:</h3>
+                        <p>We leverage AI technology to create stunning images and promotional videos.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Photo Editing:</h3>
+                        <p>We offer professional training on photo editing and graphic design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact-page" class="contact-section page-section hidden">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>Phone Number:</h3>
+                    <p>+2349066851341</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Social Media:</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank"><img src="ficon.jpg" alt="Facebook"></a>
+                        <a href="https://wa.me/2349066851341" target="_blank"><img src="wicon.jpg" alt="WhatsApp"></a>
+                        <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank"><img src="yicon.jpg" alt="YouTube"></a>
+                        <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank"><img src="ticon.jpg" alt="TikTok"></a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <h3>Location:</h3>
+                    <p>Sokoto North, Gidadawa, Aduwar Uwwa</p>
+                    <p>Sokoto North, Old Market, Gidan Alh Bello, Kofar Marke, Shop No. 2A</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="social-footer">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank"><img src="ficon.jpg" alt="Facebook"></a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank"><img src="yicon.jpg" alt="YouTube"></a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank"><img src="ticon.jpg" alt="TikTok"></a>
+            <a href="https://wa.me/2349066851341" target="_blank"><img src="wicon.jpg" alt="WhatsApp"></a>
+            <a href="#" target="_blank"><img src="xicon.jpg" alt="X (Twitter)"></a>
+            <a href="#" target="_blank"><img src="oicon.jpg" alt="Instagram"></a>
+            <div class="developer-info">
+                <img src="ayuba.jpg" alt="Ayuba Abdullahi">
+                <span>Developer: Ayuba Abdullahi | +2349066851341</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        function showPopup(feature) {
+            let message = "";
+            if (feature === 'login') {
+                message = "Welcome to our Kofar Marke International Market! 🌟 This login feature is part of the full-stack functionality of this e-commerce platform. It is currently disabled in this front-end prototype to allow visitors to focus on the design and user experience. Please enjoy the rest of the site and see the quality of my work!";
+            } else if (feature === 'cart') {
+                message = "Welcome to our Kofar Marke International Market! 🛍️ The shopping cart functionality is fully integrated into the backend system. It is currently disabled for this front-end prototype to demonstrate a clean and simple product gallery. To place an order, please use the 'Buy Now' button to contact us directly.";
+            }
+            alert(message);
+        }
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.remove('hidden');
+            }
+        }
+
+        function toggleNav() {
+            const sidenav = document.getElementById("mySidenav");
+            sidenav.classList.toggle("active");
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home-page');
+
+            const pisesGrid = document.getElementById('pises-grid');
+            const imageGallery = document.getElementById('image-gallery');
+            
+            // Bayanan hotunan da sunansu da kuma bayanin su
+            const allProducts = [
+                { name: "Infinix Phone", src: "phone1.jpg" },
+                { name: "Laptop Pro", src: "laptop1.jpg" },
+                { name: "Kitchen Appliances", src: "kitchen1.jpg" },
+                { name: "Jallabiya", src: "jallabiya1.jpg" },
+                { name: "Attire", src: "attire1.jpg" },
+                { name: "Car", src: "car1.jpg" },
+                { name: "Sdrees", src: "sdrees1.jpg" },
+                { name: "Shipping", src: "shipping1.jpg" },
+                { name: "Boy's Apparel", src: "boy1.jpg" },
+                { name: "Girl's Apparel", src: "girl1.jpg" },
+                { name: "Drinks", src: "drink1.jpg" },
+                { name: "Abaya", src: "abaya1.jpg" },
+                { name: "Shadda", src: "shadda1.jpg" },
+                { name: "Leshi", src: "leshi1.jpg" },
+                { name: "Ball", src: "ball1.jpg" },
+                { name: "Jersey", src: "jersey1.jpg" },
+                { name: "Shoes", src: "shoes1.jpg" },
+                { name: "Top", src: "top1.jpg" },
+                { name: "Nikab", src: "nikab1.jpg" },
+                { name: "Fulani", src: "fulani1.jpg" },
+                { name: "Tela", src: "tela1.jpg" },
+                { name: "Cosmetic", src: "cosmetic1.jpg" },
+            ];
+
+            const pisesNames = [
+                "Modern Bed", "Washing Machine", "Office Chair", "Dining Table", "Sofa Set", 
+                "Bookshelf", "Television", "Refrigerator", "Microwave Oven", "Blender", 
+                "Standing Fan", "Air Conditioner", "Wardrobe", "Dresser", "Coffee Table", 
+                "Study Desk", "Gaming Chair", "Ceiling Fan", "Water Dispenser", "Electric Kettle",
+                "Ironing Board", "Shoe Rack", "Wall Clock", "Flower Vase", "Table Lamp", 
+                "Carpet", "Curtains", "Pillows", "Mattress", "Duvet Set", 
+                "Cutlery Set", "Dinner Plates", "Cooking Pots", "Frying Pan", "Kitchen Knife Set", 
+                "Laptop Bag", "Travel Suitcase", "Backpack", "Handbag", "Wall Mirror", 
+                "Towel Rack", "Laundry Basket", "Trash Can", "Floor Mop", "Broom and Dustpan", 
+                "Electric Blender", "Toaster", "Juicer", "Pressure Cooker", "Water Heater"
+            ];
+            
+            const pisesCount = 50;
+            const pisesPriceNaira = 1500;
+            const pisesPriceDollar = (pisesPriceNaira / 1500).toFixed(2);
+            
+            // Na farko, sanya kayayyaki na al'ada a shafin Home
+            for (let i = 0; i < allProducts.length; i++) {
+                const product = allProducts[i];
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+                
+                productCard.innerHTML = `
+                    <a href="product.html?name=${product.name}">
+                        <img src="${product.src}" alt="${product.name}">
+                    </a>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="more-info"><a href="product.html?name=${product.name}">Click to see more products</a></p>
+                        <p class="price">₦${(Math.floor(Math.random() * (100000 - 10000 + 1)) + 10000).toLocaleString()} / $${(Math.random() * (70 - 7) + 7).toFixed(2)}</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20${product.name}." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                `;
+                pisesGrid.appendChild(productCard);
+            }
+
+            // Na biyu, sanya "New Products" a shafin Home
+            for (let i = 1; i <= pisesCount; i++) {
+                const productName = pisesNames[i - 1] || `Pises Product ${i}`;
+
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+                
+                productCard.innerHTML = `
+                    <img src="pises${i}.jpg" alt="${productName}">
+                    <div class="product-info">
+                        <h3>${productName}</h3>
+                        <p class="price">₦${pisesPriceNaira.toLocaleString()} / $${pisesPriceDollar}</p>
+                    </div>
+                    <a href="https://wa.me/2349066851341?text=Hello,%20I%20would%20like%20to%20buy%20a%20${productName}." class="buy-button" style="color: white !important;" target="_blank">Buy Now</a>
+                `;
+                pisesGrid.appendChild(productCard);
+                
+                 // Kuma ƙara hotunan a shafin images
+                const imageContainer = document.createElement('div');
+                imageContainer.classList.add('image-container');
+                imageContainer.innerHTML = `
+                    <img src="pises${i}.jpg" alt="${productName}">
+                    <p>Buy **${productName}** from Kofar Marke International Market. Good quality products.</p>
+                `;
+                imageGallery.appendChild(imageContainer);
+            }
+        });
+    </script>
+</body>
+</html>

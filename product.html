@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Kofar Marke</title>
+    <style>
+        /* General Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .main-header {
+            background-image: url('bango.jpg');
+            background-size: cover;
+            background-position: center;
+            color: black;
+            padding: 15px;
+            position: relative;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .hamburger-menu {
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: 0.4s;
+        }
+        
+        .logo {
+            color: #8B0000;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 6px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icons img {
+            height: 30px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        .search-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .search-section input {
+            width: 80%;
+            max-width: 500px;
+            padding: 10px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .secondary-nav {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .secondary-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .secondary-nav a:hover {
+            background-color: #555;
+        }
+        
+        /* === STYLE NA LOGO DA DESCRIPTION === */
+        .company-logo-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .company-logo-container img {
+            max-width: 250px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .info-section {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .info-section p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .dealer-container {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .dealer-container img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #8B0000;
+        }
+        
+        .dealer-container p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .call-to-order-house {
+            text-align: center;
+            margin: 10px auto;
+            max-width: 250px;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .call-to-order-house p {
+            margin: 0;
+        }
+        /* === KARSHEN STYLE NA LOGO DA DESCRIPTION === */
+
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        .sidenav a {
+            padding: 12px 8px 12px 32px;
+            text-decoration: none;
+            font-size: 24px;
+            color: #818181;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidenav a:hover {
+            color: #f1f1f1;
+        }
+
+        .sidenav .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        .sidenav.active {
+            width: 250px;
+        }
+        
+        .product-page-content {
+            padding: 30px;
+            max-width: 90%;
+            margin: auto;
+        }
+
+        .product-page-content h2 {
+            text-align: center;
+            color: #8B0000;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .product-page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin: 15px 0 8px;
+        }
+
+        .product-info p {
+            line-height: 1.6;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #b12704;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 0;
+        }
+        
+        .buy-button {
+            display: block;
+            background-color: #8B0000;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 18px;
+            animation: pulse-wave 1.5s infinite;
+        }
+
+        @keyframes pulse-wave {
+            0% {
+                box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(139, 0, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(139, 0, 0, 0);
+            }
+        }
+
+        .social-footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #222;
+            color: white;
+        }
+
+        .social-footer img {
+            height: 30px;
+            margin: 0 10px;
+        }
+        
+        .developer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        
+        .developer-info img {
+            height: 25px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .nav-icons img {
+                height: 25px;
+                margin-left: 8px;
+            }
+
+            .search-section input {
+                width: 90%;
+                font-size: 12px;
+            }
+
+            .product-page-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-page-content h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 14px;
+            }
+
+            .nav-icons img {
+                height: 22px;
+                margin-left: 5px;
+            }
+
+            .hamburger-menu .bar {
+                width: 20px;
+                height: 2px;
+                margin: 4px 0;
+            }
+
+            .product-card img {
+                max-height: 200px;
+            }
+
+            .product-info h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <header class="main-header" style="background-image: url('bango.jpg');">
+            <div class="top-nav">
+                <div class="hamburger-menu" onclick="toggleNav()">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <a href="index.html" class="logo">Kofar Marke Int'l Market</a>
+                <div class="nav-icons">
+                    <img src="login.jpg" alt="Login Icon" onclick="showPopup('login')">
+                    <img src="cart.jpg" alt="Cart Icon" onclick="showPopup('cart')">
+                </div>
+            </div>
+            <div class="search-section">
+                <input type="text" placeholder="Search products, brands and categories">
+            </div>
+        </header>
+
+        <nav class="secondary-nav">
+            <a href="index.html">Home</a>
+            <a href="index.html#images-page">Images</a>
+            <a href="index.html#about-page">About Us</a>
+            <a href="index.html#contact-page">Contact Us</a>
+        </nav>
+
+        <div id="mySidenav" class="sidenav">
+            <a href="javascript:void(0)" class="closebtn" onclick="toggleNav()">&times;</a>
+            <a href="index.html">Home</a>
+            <a href="index.html#images-page">Images</a>
+            <a href="index.html#about-page">About Us</a>
+            <a href="index.html#contact-page">Contact Us</a>
+        </div>
+
+        <main class="product-page-content">
+            <div class="company-logo-container">
+                <img src="buslogo.jpg" alt="Kofar Marke Company Logo">
+            </div>
+            <section class="info-section">
+                <p>Welcome to our international market! We offer high-quality products at the best prices. Our collection includes a wide range of goods to meet all your needs.</p>
+                <div id="dealer-info"></div>
+            </section>
+            
+            <h2 id="product-title">Loading...</h2>
+            <div id="product-images-grid" class="product-page-grid">
+                </div>
+        </main>
+
+        <footer class="social-footer">
+            <a href="https://www.facebook.com/profile.php?id=61574883369680" target="_blank"><img src="ficon.jpg" alt="Facebook"></a>
+            <a href="https://youtube.com/@ayubaabdullahi-tx4dp?si=HsszdkQLLruc7-Z-" target="_blank"><img src="yicon.jpg" alt="YouTube"></a>
+            <a href="https://www.tiktok.com/@ayubadigitalskills" target="_blank"><img src="ticon.jpg" alt="TikTok"></a>
+            <a href="https://wa.me/2349066851341" target="_blank"><img src="wicon.jpg" alt="WhatsApp"></a>
+            <a href="#" target="_blank"><img src="xicon.jpg" alt="X (Twitter)"></a>
+            <a href="#" target="_blank"><img src="iicon.jpg" alt="Instagram"></a>
+            <div class="developer-info">
+                <img src="ayuba.jpg" alt="Ayuba Abdullahi">
+                <span>Developer: Ayuba Abdullahi | +2349066851341</span>
+            </div>
+        </footer>
+    </div>
+    <script>
+        function showPopup(feature) {
+            let message = "";
+            if (feature === 'login') {
+                message = "Welcome to our Kofar Marke International Market! 🌟 This login feature is part of the full-stack functionality of this e-commerce platform. It is currently disabled in this front-end prototype to allow visitors to focus on the design and user experience. Please enjoy the rest of the site and see the quality of my work!";
+            } else if (feature === 'cart') {
+                message = "Welcome to our Kofar Marke International Market! 🛍️ The shopping cart functionality is fully integrated into the backend system. It is currently disabled for this front-end prototype to demonstrate a clean and simple product gallery. To place an order, please use the 'Buy Now' button to contact us directly.";
+            }
+            alert(message);
+        }
+
+        function toggleNav() {
+            const sidenav = document.getElementById("mySidenav");
+            sidenav.classList.toggle("active");
+        }
+
+        const nairaToDollarRate = 1500;
+
+        function loadProductDetails() {
+            const params = new URLSearchParams(window.location.search);
+            const productName = params.get('name');
+            const productTitleElement = document.getElementById('product-title');
+            const productGridElement = document.getElementById('product-images-grid');
+            const dealerInfoContainer = document.getElementById('dealer-info');
+
+            if (!productName) {
+                productTitleElement.innerText = 'Product Not Found';
+                productGridElement.innerHTML = '<p style="text-align: center; color: #555;">Sorry, the product you are looking for does not exist.</p>';
+                return;
+            }
+
+            const productsData = {
+                'phone': { title: 'Infinix Phones & Gadgets', images: 10, price: 99000, description: "Discover our wide collection of high-quality phones and accessories, all guaranteed to be original and durable." },
+                'laptop': { title: 'Laptops', images: 10, price: 120000, description: "Powerful laptops for work, study, and play. Find a device that fits your needs with excellent performance and long-lasting battery life." },
+                'kitchen': { title: 'Kitchen Appliances', images: 10, price: 80000, description: "Upgrade your kitchen with our modern and efficient appliances. From blenders to cookers, we offer great value for your money." },
+                'jallabiya': { title: 'Jallabiya', images: 10, price: 25000, description: "Step out in style with our elegant and comfortable jallabiyad. Perfect for any occasion, available in a variety of designs and colors." },
+                'attire': { title: 'Designer Attire', images: 10, price: 35000, description: "Look your best with our stylish and modern attire. Our clothes are made from high-quality fabrics, ensuring comfort and durability." },
+                'car': { title: 'Cars', images: 10, price: 3500000, description: "Explore our collection of top-notch vehicles. We offer durable and reliable cars at the best prices." },
+                'sdrees': { title: 'Sdrees', images: 10, price: 45000, description: "Shop for our trendy and beautiful sdrees, perfect for casual outings or special events." },
+                'shipping': { title: 'Shipping & Logistics', images: 10, price: 150000, description: "We provide reliable and fast shipping services for all your goods. Trust us to get your products where they need to go, on time." },
+                'boy': { title: 'Boy\'s Apparel', images: 10, price: 12000, description: "A wide selection of comfortable and stylish clothes for boys of all ages. Find the perfect outfit for any season." },
+                'girl': { title: 'Girl\'s Apparel', images: 10, price: 12000, description: "Browse our beautiful collection of girls' dresses and outfits. Our clothes are soft, fashionable, and perfect for young girls." },
+                'drink': { title: 'Drinks', images: 10, price: 500, description: "Quench your thirst with our variety of refreshing drinks. We have beverages for every taste and occasion." },
+                'abaya': { title: 'Abaya', images: 10, price: 40000, description: "Discover our elegant and modest abaya designs. Made from premium fabrics, they offer both comfort and style." },
+                'shadda': { title: 'Shadda Fabrics', images: 10, price: 18000, description: "High-quality shadda fabrics known for their luxurious feel and unique designs. Perfect for making traditional garments." },
+                'leshi': { title: 'Leshi Fabrics', images: 10, price: 22000, description: "Shop our beautiful leshi fabrics with vibrant colors and intricate patterns. Ideal for creating stunning traditional outfits." },
+                'ball': { title: 'Sports Balls', images: 10, price: 5000, description: "Get the best sports balls for your favorite game. Our balls are durable and perfect for both professional and casual play." },
+                'jersey': { title: 'Jerseys', images: 10, price: 10000, description: "Represent your favorite team with our wide selection of jerseys. We offer authentic designs and comfortable materials." },
+                'shoes': { title: 'Shoes', images: 10, price: 20000, description: "Find the perfect pair of shoes for any occasion. Our footwear is stylish, comfortable, and built to last." },
+                'top': { title: 'Trendy Tops', images: 6, price: 8000, description: "Explore our collection of fashionable tops for everyday wear. They come in various styles and sizes to suit your preference." },
+                'nikab': { title: 'Nikabs', images: 5, price: 7000, description: "Browse our modest and comfortable nikabs. Available in different styles and fabrics for your needs." },
+                'fulani': { title: 'Fulani Attire', images: 6, price: 25000, description: "Discover the beauty of traditional Fulani attire. Our collection features authentic designs and craftsmanship." },
+                'tela': { title: 'Tela Fabrics', images: 6, price: 18000, description: "High-quality tela fabrics with unique textures and designs, perfect for creating stylish and comfortable clothes." },
+                'cosmetic': { title: 'Cosmetics', images: 10, price: 5000, description: "Enhance your beauty with our wide range of cosmetics. We offer makeup and skincare products from top brands." },
+                // === BAYANAN PISES ===
+                'pises1': { title: 'Modern Bed', images: 1, price: 1500, description: 'Modern and stylish bed frame, perfect for any bedroom. Good quality products.' },
+                'pises2': { title: 'Washing Machine', images: 1, price: 1500, description: 'An efficient washing machine that saves energy and water. Good quality products.' },
+                'pises3': { title: 'Office Chair', images: 1, price: 1500, description: 'Comfortable and ergonomic office chair, designed for long hours of work. Good quality products.' },
+                'pises4': { title: 'Dining Table', images: 1, price: 1500, description: 'A sturdy dining table perfect for family gatherings. Good quality products.' },
+                'pises5': { title: 'Sofa Set', images: 1, price: 1500, description: 'A cozy and stylish sofa set for your living room. Good quality products.' },
+                'pises6': { title: 'Bookshelf', images: 1, price: 1500, description: 'A multi-tier bookshelf to organize your books and decor. Good quality products.' },
+                'pises7': { title: 'Television', images: 1, price: 1500, description: 'High-definition television for a great viewing experience. Good quality products.' },
+                'pises8': { title: 'Refrigerator', images: 1, price: 1500, description: 'A modern refrigerator with ample storage and energy-saving features. Good quality products.' },
+                'pises9': { title: 'Microwave Oven', images: 1, price: 1500, description: 'A fast and efficient microwave oven for all your cooking needs. Good quality products.' },
+                'pises10': { title: 'Blender', images: 1, price: 1500, description: 'A powerful blender for making smoothies and shakes. Good quality products.' },
+                'pises11': { title: 'Standing Fan', images: 1, price: 1500, description: 'A cool standing fan with multiple speed settings. Good quality products.' },
+                'pises12': { title: 'Air Conditioner', images: 1, price: 1500, description: 'An energy-efficient air conditioner to keep your space cool. Good quality products.' },
+                'pises13': { title: 'Wardrobe', images: 1, price: 1500, description: 'A spacious wardrobe to store all your clothes. Good quality products.' },
+                'pises14': { title: 'Dresser', images: 1, price: 1500, description: 'A stylish dresser with multiple drawers. Good quality products.' },
+                'pises15': { title: 'Coffee Table', images: 1, price: 1500, description: 'A sleek coffee table for your living room. Good quality products.' },
+                'pises16': { title: 'Study Desk', images: 1, price: 1500, description: 'A functional study desk for your home office. Good quality products.' },
+                'pises17': { title: 'Gaming Chair', images: 1, price: 1500, description: 'A comfortable gaming chair for an immersive gaming experience. Good quality products.' },
+                'pises18': { title: 'Ceiling Fan', images: 1, price: 1500, description: 'A modern ceiling fan that provides excellent airflow. Good quality products.' },
+                'pises19': { title: 'Water Dispenser', images: 1, price: 1500, description: 'A convenient water dispenser for hot and cold water. Good quality products.' },
+                'pises20': { title: 'Electric Kettle', images: 1, price: 1500, description: 'An electric kettle for boiling water quickly. Good quality products.' },
+                'pises21': { title: 'Ironing Board', images: 1, price: 1500, description: 'A foldable ironing board for easy storage. Good quality products.' },
+                'pises22': { title: 'Shoe Rack', images: 1, price: 1500, description: 'A compact shoe rack to keep your shoes organized. Good quality products.' },
+                'pises23': { title: 'Wall Clock', images: 1, price: 1500, description: 'A stylish wall clock to enhance your home decor. Good quality products.' },
+                'pises24': { title: 'Flower Vase', images: 1, price: 1500, description: 'A beautiful flower vase for your home. Good quality products.' },
+                'pises25': { title: 'Table Lamp', images: 1, price: 1500, description: 'A modern table lamp to brighten up your space. Good quality products.' },
+                'pises26': { title: 'Carpet', images: 1, price: 1500, description: 'A soft and luxurious carpet for your floor. Good quality products.' },
+                'pises27': { title: 'Curtains', images: 1, price: 1500, description: 'Elegant curtains to add a touch of style to your home. Good quality products.' },
+                'pises28': { title: 'Pillows', images: 1, price: 1500, description: 'Soft pillows for a good night\'s sleep. Good quality products.' },
+                'pises29': { title: 'Mattress', images: 1, price: 1500, description: 'A comfortable mattress for a restful sleep. Good quality products.' },
+                'pises30': { title: 'Duvet Set', images: 1, price: 1500, description: 'A cozy duvet set to keep you warm. Good quality products.' },
+                'pises31': { title: 'Cutlery Set', images: 1, price: 1500, description: 'A complete cutlery set for your kitchen. Good quality products.' },
+                'pises32': { title: 'Dinner Plates', images: 1, price: 1500, description: 'Durable dinner plates for everyday use. Good quality products.' },
+                'pises33': { title: 'Cooking Pots', images: 1, price: 1500, description: 'High-quality cooking pots for all your meals. Good quality products.' },
+                'pises34': { title: 'Frying Pan', images: 1, price: 1500, description: 'A non-stick frying pan for easy cooking. Good quality products.' },
+                'pises35': { title: 'Kitchen Knife Set', images: 1, price: 1500, description: 'A sharp kitchen knife set for all your chopping needs. Good quality products.' },
+                'pises36': { title: 'Laptop Bag', images: 1, price: 1500, description: 'A stylish laptop bag to protect your device. Good quality products.' },
+                'pises37': { title: 'Travel Suitcase', images: 1, price: 1500, description: 'A durable travel suitcase for your trips. Good quality products.' },
+                'pises38': { title: 'Backpack', images: 1, price: 1500, description: 'A comfortable and spacious backpack for daily use. Good quality products.' },
+                'pises39': { title: 'Handbag', images: 1, price: 1500, description: 'A fashionable handbag for any occasion. Good quality products.' },
+                'pises40': { title: 'Wall Mirror', images: 1, price: 1500, description: 'A decorative wall mirror to enhance your space. Good quality products.' },
+                'pises41': { title: 'Towel Rack', images: 1, price: 1500, description: 'A convenient towel rack for your bathroom. Good quality products.' },
+                'pises42': { title: 'Laundry Basket', images: 1, price: 1500, description: 'A large laundry basket to hold all your clothes. Good quality products.' },
+                'pises43': { title: 'Trash Can', images: 1, price: 1500, description: 'A durable trash can for your home. Good quality products.' },
+                'pises44': { title: 'Floor Mop', images: 1, price: 1500, description: 'An efficient floor mop to keep your floors clean. Good quality products.' },
+                'pises45': { title: 'Broom and Dustpan', images: 1, price: 1500, description: 'A set of broom and dustpan for easy cleaning. Good quality products.' },
+                'pises46': { title: 'Electric Blender', images: 1, price: 1500, description: 'A powerful electric blender for all your kitchen needs. Good quality products.' },
+                'pises47': { title: 'Toaster', images: 1, price: 1500, description: 'A fast toaster for quick breakfasts. Good quality products.' },
+                'pises48': { title: 'Juicer', images: 1, price: 1500, description: 'A modern juicer for fresh juices every day. Good quality products.' },
+                'pises49': { title: 'Pressure Cooker', images: 1, price: 1500, description: 'A pressure cooker for faster cooking. Good quality products.' },
+                'pises50': { title: 'Water Heater', images: 1, price: 1500, description: 'An energy-efficient water heater. Good quality products.' }
+            };
+
+            const product = productsData[productName];
+
+            if (product) {
+                productTitleElement.innerText = product.title;
+                if (productName === 'laptop') {
+                     dealerInfoContainer.innerHTML = `
+                        <div class="dealer-container">
+                            <img src="deelar.jpg" alt="Dealer of Electronics">
+                            <p>This is the dealer for electric, solar, and light products. We offer high-quality goods.</p>
+                        </div>
+                        <div class="call-to-order-house">
+                            <p>For Direct Order: +2349066851341</p>
+                            <p>call direct for electric products. 07068335892</p>
+                        </div>
+                    `;
+                }
+
+                productGridElement.innerHTML = ''; // Clear previous content
+
+                if (product.images > 1) {
+                    // For products with sub-images (e.g., phone, car, etc.)
+                    for (let i = 1; i <= product.images; i++) {
+                        const productPriceNaira = product.price;
+                        const productPriceDollar = (productPriceNaira / nairaToDollarRate).toFixed(2);
+                        const productCard = document.createElement('div');
+                        productCard.classList.add('product-card');
+                        productCard.innerHTML = `
+                            <img src="${productName}${i}.jpg" alt="${product.title} ${i}">
+                            <div class="product-info">
+                                <h3>${product.title} ${i}</h3>
+                                <p>${product.description}</p>
+                                <p class="price">₦${productPriceNaira.toLocaleString()} / $${productPriceDollar}</p>
+                                <a href="https://wa.me/2349066851341?text=Hello, I would like to buy a ${product.title.toLowerCase()} (Image ${i})." class="buy-button" target="_blank">Buy Now</a>
+                            </div>
+                        `;
+                        productGridElement.appendChild(productCard);
+                    }
+                } else {
+                    // For pises products with only one image
+                    const productPriceNaira = product.price;
+                    const productPriceDollar = (productPriceNaira / nairaToDollarRate).toFixed(2);
+                    const productCard = document.createElement('div');
+                    productCard.classList.add('product-card');
+                    productCard.innerHTML = `
+                        <img src="${productName}.jpg" alt="${product.title}">
+                        <div class="product-info">
+                            <h3>${product.title}</h3>
+                            <p><strong>Product Description:</strong> ${product.description}</p>
+                            <p class="price">₦${productPriceNaira.toLocaleString()} / $${productPriceDollar}</p>
+                            <a href="https://wa.me/2349066851341?text=Hello, I would like to buy a ${product.title.toLowerCase()}." class="buy-button" target="_blank">Buy Now</a>
+                        </div>
+                    `;
+                    productGridElement.appendChild(productCard);
+                }
+            } else {
+                productTitleElement.innerText = 'Product Not Found';
+                productGridElement.innerHTML = '<p style="text-align: center; color: #555;">Sorry, the product you are looking for does not exist.</p>';
+            }
+        }
+
+        // Call the function on page load
+        loadProductDetails();
+
+        // Listen for back/forward button events to reload
+        window.addEventListener('popstate', () => {
+            loadProductDetails();
+        });
+    </script>
+</body>
+</html>
